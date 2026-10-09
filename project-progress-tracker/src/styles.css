@@ -1,0 +1,76 @@
+/* You can add global styles to this file, and also import other style files */
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background: #c8a2c8;
+  font-family: Papyrus, fantasy;
+  color: #fffdd0;
+  text-align: center;
+}
+
+h1 {
+  max-width: 640px;
+  margin: 0 auto 24px;
+  font-size: 2.2rem;
+  color: #fffdd0;
+}
+
+app-milestone-tracker,
+app-progress-notes {
+  display: block;
+  max-width: 640px;
+  margin: 0 auto 24px;
+  padding: 24px;
+  background: #a77fb5;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+form {
+  margin: 0 auto;
+  align-items: center;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.4rem;
+  color: #fffdd0;
+  border-bottom: 2px solid #fffdd0;
+  padding-bottom: 8px;
+}
+
+label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fffdd0;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  font-size: 1rem;
+  font-family: Papyrus, fantasy;
+  color: #232319;
+  border: 1px solid #fffdd0;
+  border-radius: 8px;
+  background: #fff2e3;
+  text-align: center;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 253, 208, 0.4);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+textarea {
+  resize: vertical;
+}
