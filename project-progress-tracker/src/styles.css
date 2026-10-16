@@ -74,3 +74,11 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 textarea {
   resize: vertical;
 }
+.error-message {
+  margin: 4px 0 8px;
+  padding: 6px 12px;
+  font-size: 0.95rem;
+  color: #8b1a1a;
+  background: #fffdd0;
+  border-radius: 6px;
+}

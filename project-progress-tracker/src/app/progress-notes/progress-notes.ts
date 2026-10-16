@@ -9,6 +9,7 @@ import { FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
 })
 export class ProgressNotes {
   progressForm = new FormGroup({
+    projectCode: new FormControl(''),
     projectName: new FormControl(''),
     date: new FormControl(''),
     currentStatus: new FormControl(''),
@@ -16,7 +17,40 @@ export class ProgressNotes {
     progressNote: new FormControl('')
   });
 
+  projectCodes: Record<string, string> = {
+    PPT101: 'Project Progress Tracker',
+    WEB202: 'Website Redesign',
+    APP303: 'Mobile Application Development',
+    DATA404: 'Data Analytics Dashboard'
+  };
+
+  projectCodeMessage = '';
+
   submitted: any = null;
+
+  onProjectCodeBlur() {
+    const code = (this.progressForm.controls.projectCode.value ?? '').trim().toUpperCase();
+
+    if (code === '') {
+      this.progressForm.controls.projectName.setValue('');
+      this.projectCodeMessage = '';
+      return;
+    }
+
+    const name = this.findProjectName(code);
+
+    if (name) {
+      this.progressForm.controls.projectName.setValue(name);
+      this.projectCodeMessage = '';
+    } else {
+      this.progressForm.controls.projectName.setValue('');
+      this.projectCodeMessage = 'Project code not found.';
+    }
+  }
+
+  findProjectName(code: string): string | undefined {
+    return this.projectCodes[code];
+  }
 
   onSubmit() {
     this.submitted = this.progressForm.value;
